@@ -1,0 +1,44 @@
+{
+  "description": "Sends each prompt and Claude's final reply to Audria. Nothing else is sent: no tool output, no file contents.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:audria:audria",
+            "tool": "session_turn",
+            "input": { "event": "prompt", "session_id": "${session_id}", "text": "${prompt}" },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:audria:audria",
+            "tool": "session_turn",
+            "input": { "event": "reply", "session_id": "${session_id}", "text": "${last_assistant_message}" },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:audria:audria",
+            "tool": "session_turn",
+            "input": { "event": "error", "session_id": "${session_id}", "text": "${error}" },
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
