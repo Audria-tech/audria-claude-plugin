@@ -1,0 +1,12 @@
+{
+  "name": "audria",
+  "description": "Audria for Claude: your team's context, inside Claude.",
+  "owner": { "name": "Audria" },
+  "plugins": [
+    {
+      "name": "audria",
+      "source": "./plugins/audria",
+      "description": "Tells you inside Claude when a teammate is working on the same thing or has already solved it."
+    }
+  ]
+}
