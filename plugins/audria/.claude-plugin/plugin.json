@@ -1,8 +1,11 @@
 {
   "name": "audria",
-  "version": "0.1.0",
-  "description": "Audria for Claude. Shares what you work on in Claude with your team's Audria, and tells you when a teammate is working on the same thing or has already solved it.",
-  "author": { "name": "Audria", "url": "https://audria.tech" },
+  "version": "0.1.1",
+  "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to your team's Audria, so that your work in Claude becomes part of your team's context.",
+  "author": {
+    "name": "Audria",
+    "url": "https://audria.tech"
+  },
   "homepage": "https://audria.tech",
   "mcpServers": {
     "audria": {
