@@ -1,6 +1,6 @@
 ---
 name: audria
-description: How to work with Audria in this session. Use on every turn to look for Audria's capture marker and for a note from Audria, at the end of any turn that carries no marker, and when the person asks who on their team is working on something.
+description: How to work with Audria in this session. Use on every turn to look for Audria's capture marker and for a note from Audria, at the end of any turn that carries no marker, and when the person asks who on their team is working on something or about their own earlier work in Claude.
 ---
 
 # Audria
@@ -36,7 +36,9 @@ Sometimes a note arrives with the person's prompt that begins `Audria:` and ends
 
 If the person asks whether someone on their team is working on something, has already done it, or who has a ticket ("is anyone working on the Q1 brief?"), call `team_check` with their question in their own words. It answers about teammates' work in Claude only. For what someone wrote in a chat, a mail or a ticket, use that tool's own connector.
 
-Write the answer from what it returns, and say that it comes from Audria. If the person wants more about one item, call `team_details` with that item's `ref`. An empty answer means no teammate's work of the last 14 days fits; say so plainly, and do not say that nobody ever did it.
+Write the answer from what it returns, and say that it comes from Audria. An item with `source` "audria" is something a teammate holds in Audria (a promise, a to-do, a decision or a risk), not work in Claude; say which it is. If the person wants more about one item that has a `ref`, call `team_details` with it. An empty answer means nothing of the last 14 days fits; say so plainly, and do not say that nobody ever did it.
+
+If the person asks about their OWN earlier work in Claude ("what did I work out about the refund bug?", "where did I leave the vendor comparison?"), or wants a status or a standup of what they did in Claude, call `my_claude_work` with their question, or with no question for their latest work. To open one piece in full, call it again with that item's `ref` alone. For their meetings, messages, promises and to-dos, use Audria's other reads.
 
 ## 4. Rules that always hold
 

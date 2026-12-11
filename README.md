@@ -7,7 +7,7 @@
 
 This repository is the Audria plugin for Claude. It connects your Claude to your team's Audria, so that the work you do in Claude becomes part of your team's context.
 
-The plugin sends your work in Claude to Audria, and Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it. You can also ask: "is anyone working on the Q1 brief?"
+The plugin sends your work in Claude to Audria, and Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it. You can also ask: "is anyone working on the Q1 brief?", or about your own earlier work: "what did I work out about the refund bug last week?"
 
 ## What Audria tells you, and what it tells your teammates
 
