@@ -1,5 +1,5 @@
 {
-  "description": "Sends each prompt and Claude's final reply to Audria. Nothing else is sent: no tool output, no file contents.",
+  "description": "Sends each prompt and Claude's final reply to Audria.",
   "hooks": {
     "UserPromptSubmit": [
       {
