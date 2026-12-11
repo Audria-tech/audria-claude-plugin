@@ -7,7 +7,22 @@
 
 This repository is the Audria plugin for Claude. It connects your Claude to your team's Audria, so that the work you do in Claude becomes part of your team's context.
 
-In this first version the plugin only sends. Audria does not yet tell you anything inside Claude. Telling you when a teammate is working on the same thing, or has already solved it, comes in a later version.
+The plugin sends your work in Claude to Audria, and Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it. You can also ask: "is anyone working on the Q1 brief?"
+
+## What Audria tells you, and what it tells your teammates
+
+**You are told** in a short note on your next prompt: who, the title of their piece of work, when they last worked on it, and for work that is finished, what came of it. The note names their Claude session and ends with a reference. If you ask, Claude can open the fuller picture: the result, and what was tried.
+
+**Your teammates can be told the same about your work**, and nothing more: the title Audria gave a piece of your work, where it stands, when you worked on it, and what came of it once it is done.
+
+They are never shown:
+
+- what you wrote to Claude or what Claude replied, not even a sentence of it;
+- small one-off asks ("make this sentence shorter");
+- anything Audria held back as personal or confidential, or that you told Claude only certain people may know;
+- anything at all, if they are not in your company. A teammate is someone who signed in to Audria with an address at the same company as you. With a public mail address you are matched with nobody.
+
+Nothing is sent to the Audria app or anywhere outside Claude.
 
 ## What the plugin sends to Audria
 
