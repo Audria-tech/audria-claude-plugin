@@ -34,7 +34,7 @@ Sometimes a note arrives with the person's prompt that begins `Audria:` and ends
 
 ## 3. When the person asks who is working on something
 
-If the person asks whether someone on their team is working on something, has already done it, or who has a ticket ("is anyone working on the Q1 brief?"), call `team_check` with their question in their own words. It answers about teammates' work in Claude only. For what someone wrote in a chat, a mail or a ticket, use that tool's own connector.
+If the person asks whether someone on their team is working on something, has already done it, or who has a ticket ("is anyone working on the Q1 brief?"), call `team_check` with their question in their own words. It answers about teammates' work in Claude and the items teammates hold in Audria that the person may see. For what someone wrote in a chat, a mail or a ticket, use that tool's own connector. The person can also ask with the command `/audria:check`.
 
 Write the answer from what it returns, and say that it comes from Audria. An item with `source` "audria" is something a teammate holds in Audria (a promise, a to-do, a decision or a risk), not work in Claude; say which it is. If the person wants more about one item that has a `ref`, call `team_details` with it. An empty answer means nothing of the last 14 days fits; say so plainly, and do not say that nobody ever did it.
 

@@ -24,6 +24,10 @@ They are never shown:
 
 Nothing is sent to the Audria app or anywhere outside Claude.
 
+### Asking Audria yourself
+
+In Claude Code, type `/audria:check` and what you want to know, for example `/audria:check payroll vendor comparison`. Audria answers whether a teammate is working on it, has done it, or holds it in Audria. With nothing after the command, it checks what your session is about. On claude.ai and the desktop app, ask Claude in words ("is anyone working on the payroll comparison?").
+
 ## What the plugin sends to Audria
 
 On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session. If a reply fails, it sends the kind of failure.
