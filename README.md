@@ -1,11 +1,9 @@
 # Audria for Claude
 
-> **Status: in development. Not ready to install.**
-> Audria's side of this plugin is not live yet. If you install it today, Claude shows a hook error on every turn and nothing is sent. The plugin points at Audria's staging server. This repository is shared for review.
+> **Status: in testing, for Audria's own test accounts.**
+> The plugin points at Audria's staging server, so signing in needs an Audria staging account. It is not for general use yet.
 >
-> What has been tested so far: the plugin passes `claude plugin validate` and installs in Claude Code. Not tested yet: sign-in and the hooks against a live server.
->
-> **Claude Code only for now.** The desktop app and claude.ai are not supported yet: whether the plugin's hooks run there has not been confirmed.
+> Claude Code is the supported surface. The desktop app and claude.ai are being tested now.
 
 This repository is the Audria plugin for Claude. It connects your Claude to your team's Audria, so that the work you do in Claude becomes part of your team's context.
 
@@ -41,9 +39,15 @@ claude plugin marketplace add Audria-tech/audria-claude-plugin
 claude plugin install audria@audria
 ```
 
-Then run `/mcp` inside Claude Code, choose `audria`, and sign in with your Audria account. Signing in is a required step: until you do, nothing is sent and Claude Code shows two hook errors on every turn.
+Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in with your Audria account. Signing in is a required step: until you do, nothing is sent and Claude Code shows two hook errors on every turn.
 
-**Claude desktop app and claude.ai:** not supported yet.
+**Claude desktop app and claude.ai** (in testing)
+
+1. Open Customize, then Plugins, then Add, then Add marketplace.
+2. Enter `Audria-tech/audria-claude-plugin`.
+3. Add the Audria plugin, open its Connectors section, connect Audria and sign in with your Audria account.
+
+On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
 
 Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately, and one sign-in covers both reading your Audria context and sending your Claude sessions.
 
