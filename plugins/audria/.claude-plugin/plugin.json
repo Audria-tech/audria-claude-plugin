@@ -1,6 +1,6 @@
 {
   "name": "audria",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to your team's Audria, so that your work in Claude becomes part of your team's context.",
   "author": {
     "name": "Audria",
