@@ -11,9 +11,9 @@ The plugin sends your work in Claude to Audria, and Audria tells you, inside Cla
 
 ## What Audria tells you, and what it tells your teammates
 
-**You are told** in a short note on your next prompt: who, the title of their piece of work, when they last worked on it, and for work that is finished, what came of it. The note names their Claude session and ends with a reference. If you ask, Claude can open the fuller picture: the result, and what was tried.
+**You are told** in a short note on your next prompt, and it says three things: who, what they are working on (the title of their piece of work), and the id of their Claude session. It ends with a reference. If you ask for more, Claude can open the little Audria keeps on that piece of work: where it stands, when it was worked on, what came of it, and what was tried.
 
-**Your teammates can be told the same about your work**, and nothing more: the title Audria gave a piece of your work, where it stands, when you worked on it, and what came of it once it is done.
+**Your teammates can be told the same about your work**, and nothing more: in the note, your name, the title Audria gave a piece of your work, and the session id; and if they ask for more, where it stands, when you worked on it, what came of it and what was tried.
 
 They are never shown:
 
