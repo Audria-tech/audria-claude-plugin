@@ -45,7 +45,7 @@ No program runs on your computer. This repository holds settings only:
 | File | What it is |
 | --- | --- |
 | `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, and the address of Audria's server |
-| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `session_turn` tool |
+| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool |
 | `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, and to report a turn the hooks did not send |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
 
@@ -68,7 +68,7 @@ Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in w
 
 On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
 
-Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately, and one sign-in covers both reading your Audria context and sending your Claude sessions.
+Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for one permission only: to send what you ask Claude, and Claude's final replies, to Audria. The plugin does not read your meetings, mail, messages or anything else in Audria.
 
 You give consent once, on Audria's own page, when you sign in. Sessions from before you connected are never read.
 
