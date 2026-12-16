@@ -1,6 +1,6 @@
 {
   "name": "audria",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to your team's Audria, and tells you in Claude when a teammate is working on the same thing or has already done it.",
   "author": {
     "name": "Audria",

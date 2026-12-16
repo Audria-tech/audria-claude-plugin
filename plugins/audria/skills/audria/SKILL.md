@@ -40,6 +40,8 @@ It answers nothing else. What somebody wrote in a chat or a mail, what a ticket'
 
 Write the answer from what it returns, and say that it comes from Audria. An item with `source` "audria" is something a teammate holds in Audria (a promise, a to-do, a decision or a risk), not work in Claude; say which it is. If the person wants more about one item that has a `ref`, call `audria_open_teammate_work` with it as `audria_ref`. An empty answer means nothing of the last 14 days fits; say so plainly, and do not say that nobody ever did it.
 
+If the person asks which mode they are in, whether their work in Claude is shared, or why Audria says nothing about teammates, call `audria_my_sharing_mode` and tell them what it says. Nothing in Claude changes the mode: the person connects Audria again and chooses multiplayer on the sign-in page. When an answer about teammates comes back with an `access_notice`, the person is in single-player: say what the notice says, once.
+
 If the person asks about their OWN earlier work in Claude ("what did I work out about the refund bug?", "where did I leave the vendor comparison?"), or wants a status or a standup of what they did in Claude, call `audria_my_claude_work` with their question, or with no question for their latest work. To open one piece in full, call it again with that item's `ref` as `audria_ref`, alone. It reads only their work in Claude: their tasks, tickets, mail, messages, calendar and meetings are answered by that product's own connector.
 
 ## 4. Rules that always hold

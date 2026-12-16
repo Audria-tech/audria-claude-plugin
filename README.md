@@ -9,6 +9,23 @@ This repository is the Audria plugin for Claude. It connects your Claude to your
 
 The plugin sends your work in Claude to Audria, and Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it. You can also ask: "is anyone working on the Q1 brief?", or about your own earlier work: "what did I work out about the refund bug last week?"
 
+## Single-player or multiplayer: you choose when you sign in
+
+When you connect Audria, its sign-in page asks you to choose one of two modes.
+
+| | Single-player | Multiplayer |
+| --- | --- | --- |
+| Your work in Claude is sent to Audria and kept for you | Yes | Yes |
+| You can ask about your own earlier work in Claude | Yes | Yes |
+| Your work is told to teammates, and can be found when they ask | No | Yes |
+| You are told about teammates' work, and can ask about it | No | Yes |
+
+- **Single-player shares nothing.** Your work in Claude is yours alone, and you hear nothing about anyone else's.
+- **You can go from single-player to multiplayer, never back.** To switch, disconnect Audria in Claude, connect it again and choose multiplayer on the sign-in page. Your work in Claude of the 14 days before is then shared too, and nothing older.
+- **Nothing in Claude can switch it for you.** Only your own click on the sign-in page does. Ask "which mode am I in?" and Claude reads it from Audria.
+
+Everything below about teammates applies in multiplayer only.
+
 ## What Audria tells you, and what it tells your teammates
 
 **You are told** in a short note on your next prompt, and it says three things: who, what they are working on (the title of their piece of work), and the id of their Claude session. It ends with a reference. If you ask for more, Claude can open the little Audria keeps on that piece of work: where it stands, when it was worked on, what came of it, and what was tried.
@@ -68,7 +85,7 @@ Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in w
 
 On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
 
-Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for one permission only: to send what you ask Claude, and Claude's final replies, to Audria. The plugin does not read your meetings, mail, messages or anything else in Audria.
+Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for two permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; and to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on). The choice: single-player or multiplayer (above). The plugin does not read your meetings, mail, messages or anything else in Audria. If you connected before the second permission existed, connect once more.
 
 You give consent once, on Audria's own page, when you sign in. Sessions from before you connected are never read.
 
