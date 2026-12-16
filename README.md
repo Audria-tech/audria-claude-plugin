@@ -39,7 +39,7 @@ They are never shown:
 - anything Audria held back as personal or confidential, or that you told Claude only certain people may know;
 - anything at all, if they are not in your company. A teammate is someone who signed in to Audria with an address at the same company as you. With a public mail address you are matched with nobody.
 
-Nothing is sent to the Audria app or anywhere outside Claude.
+**Where your work goes.** What you ask Claude and Claude's final replies go to Audria, and nowhere else. In multiplayer, the pieces of work Audria made from them (a title, where it stands, what came of it, and a few short quotes that show where each came from) are also kept in your company's records in Audria, beside what Audria already holds from meetings and messages. No screen and no agent of Audria shows them to anyone today. Small one-off asks, and anything held back as personal or confidential, are never put there, and when a piece of work is withdrawn or turns out to be confidential, its words are removed from there too. In single-player nothing is put there.
 
 ### Asking Audria yourself
 

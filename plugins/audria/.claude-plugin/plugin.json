@@ -12,7 +12,7 @@
       "type": "http",
       "url": "https://mcp-staging.audria.tech/plugin/mcp",
       "oauth": {
-        "scopes": "audria.claude.sessions.write"
+        "scopes": "audria.claude.sessions.write audria.claude.sessions.read"
       }
     }
   }
