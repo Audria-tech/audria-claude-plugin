@@ -1,7 +1,7 @@
 {
   "name": "audria",
   "version": "0.3.0",
-  "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to your team's Audria, and tells you in Claude when a teammate is working on the same thing or has already done it.",
+  "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to Audria. If you choose multiplayer, it is shared with your company and you are told in Claude when a colleague is working on the same thing or has already done it. Where Audria has switched it on, Claude can also read and change your own to-dos and promises in Audria when you ask.",
   "author": {
     "name": "Audria",
     "url": "https://audria.tech"
