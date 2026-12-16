@@ -102,7 +102,7 @@ Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in w
 
 On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
 
-Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for a few permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on); and, where it is switched on, to see and to change your own to-dos and promises in Audria (below). The choice: single-player or multiplayer (above). The plugin does not read your meetings, mail, messages or anything else in Audria. If you connected before the second permission existed, connect once more.
+Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for four permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on); and, where it is switched on, to see and to change your own to-dos and promises in Audria (below). The choice: single-player or multiplayer (above). The plugin does not read your meetings, mail, messages or anything else in Audria. If you connected before the second permission existed, connect once more.
 
 You give consent once, on Audria's own page, when you sign in. Sessions from before you connected are never read.
 
