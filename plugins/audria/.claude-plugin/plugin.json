@@ -1,6 +1,6 @@
 {
   "name": "audria",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Audria for Claude. Sends what you ask Claude, and Claude's final replies, to your team's Audria, and tells you in Claude when a teammate is working on the same thing or has already done it.",
   "author": {
     "name": "Audria",
@@ -12,7 +12,7 @@
       "type": "http",
       "url": "https://mcp-staging.audria.tech/plugin/mcp",
       "oauth": {
-        "scopes": "audria.claude.sessions.write audria.claude.sessions.read"
+        "scopes": "audria.claude.sessions.write audria.claude.sessions.read audria.work.read audria.work.write"
       }
     }
   }

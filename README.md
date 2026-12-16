@@ -57,7 +57,8 @@ What it cannot do from Claude:
 - delete anything, or make a new promise;
 - mark done a promise that someone else owes you (only the person who is to do it can);
 - answer a Manage card or write a note;
-- tell, nudge or send anything to anyone. Every change is yours alone, exactly as if you had tapped it in the Audria app.
+- tell, nudge or send anything to anyone. Every change is your own, exactly as if you had tapped it in the Audria app; a teammate who holds the same to-do or promise in Audria sees its new state there, as they would after your tap;
+- ask for more time on a promise someone else owes you (like "done", only the person who is to do it can).
 
 A to-do you add from Claude cannot be removed from Claude; remove it in the Audria app. Claude is told to make a change only when you ask for it in the conversation, and to ask you first before marking a promise done.
 

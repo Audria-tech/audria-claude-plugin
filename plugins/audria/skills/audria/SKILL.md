@@ -42,7 +42,7 @@ Write the answer from what it returns, and say that it comes from Audria. An ite
 
 If the tools are available (they are served only where Audria switched them on), the person's own to-dos and promises in Audria can be read and changed:
 
-- "What's on my plate?", "what do I owe?", "what is owed to me?": call `audria_my_todos_and_promises`.
+- "What's on my plate?", "what do I owe?", "what is owed to me?": call `audria_my_todos_and_promises`. It lists one page (open to-dos; this week's and the late promises), not everything: never say something is absent because it is not listed; look for it with `audria_find_my_todo_or_promise`.
 - "Where does X stand?", or a to-do or promise named without its id: call `audria_find_my_todo_or_promise` with the person's words.
 - Add a to-do, tick, untick or edit one: `audria_add_todo`, `audria_update_todo`. Mark a promise done or ask for more time: `audria_update_promise`.
 
