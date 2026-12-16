@@ -5,9 +5,9 @@
 >
 > Claude Code is the supported surface. The desktop app and claude.ai are being tested now.
 
-This repository is the Audria plugin for Claude. It connects your Claude to your team's Audria, so that the work you do in Claude becomes part of your team's context.
+This repository is the Audria plugin for Claude. It connects your Claude to Audria, so that the work you do in Claude is kept there for you. When you sign in you choose single-player (it stays yours alone) or multiplayer (it also becomes part of your company's context).
 
-The plugin sends your work in Claude to Audria, and Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it. You can also ask: "is anyone working on the Q1 brief?", or about your own earlier work: "what did I work out about the refund bug last week?"
+The plugin sends your work in Claude to Audria. In multiplayer, Audria tells you, inside Claude, when a teammate is working on the same thing, left it unfinished, or has already done it, and you can ask: "is anyone working on the Q1 brief?", or about your own earlier work: "what did I work out about the refund bug last week?"
 
 ## Single-player or multiplayer: you choose when you sign in
 

@@ -1,6 +1,6 @@
 {
   "name": "audria",
-  "description": "Audria for Claude: your team's context, inside Claude.",
+  "description": "Audria for Claude: your work in Claude kept in Audria, and, if you choose multiplayer, shared with your company.",
   "owner": {
     "name": "Audria"
   },
@@ -8,7 +8,7 @@
     {
       "name": "audria",
       "source": "./plugins/audria",
-      "description": "Sends what you ask Claude, and Claude's final replies, to your team's Audria."
+      "description": "Sends what you ask Claude, and Claude's final replies, to Audria. In multiplayer it also tells you when a colleague is working on the same thing."
     }
   ]
 }
