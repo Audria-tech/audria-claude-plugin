@@ -11,7 +11,7 @@ The plugin sends your work in Claude to Audria. In multiplayer, Audria tells you
 
 ## Single-player or multiplayer: you choose when you sign in
 
-When you connect Audria, its sign-in page asks you to choose one of two modes.
+When you connect Audria, its sign-in page asks you to choose one of two modes. You cannot connect without choosing one.
 
 | | Single-player | Multiplayer |
 | --- | --- | --- |
