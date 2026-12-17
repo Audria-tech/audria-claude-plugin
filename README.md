@@ -61,9 +61,10 @@ No program runs on your computer. This repository holds settings only:
 
 | File | What it is |
 | --- | --- |
-| `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, and the address of Audria's server |
+| `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, the address of Audria's server, and the permissions it asks for when you sign in |
 | `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool |
-| `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, and to report a turn the hooks did not send |
+| `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn the hooks did not send, and when to ask Audria about teammates' work |
+| `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
 
 ## Install
