@@ -45,6 +45,23 @@ They are never shown:
 
 In Claude Code, type `/audria:check` and what you want to know, for example `/audria:check payroll vendor comparison`. Audria answers whether a teammate is working on it, has done it, or holds it in Audria. With nothing after the command, it checks what your session is about. On claude.ai and the desktop app, ask Claude in words ("is anyone working on the payroll comparison?").
 
+## Your own to-dos and promises, from Claude
+
+Where Audria has switched this on, you can ask Claude about your own things in Audria and have it change them for you. This works the same in single-player and multiplayer: these are yours.
+
+- **Ask:** "what's on my plate?", "what do I owe this week?", "what is owed to me?", "where does the vendor comparison stand?"
+- **Change, only when you ask:** add a to-do, tick or untick one, edit its title or date; mark a promise of yours done; ask for more time on one.
+
+What it cannot do from Claude:
+
+- delete anything, or make a new promise;
+- mark done a promise that someone else owes you (only the person who is to do it can);
+- answer a Manage card or write a note;
+- tell, nudge or send anything to anyone. Every change is your own, exactly as if you had tapped it in the Audria app; a teammate who holds the same to-do or promise in Audria sees its new state there, as they would after your tap;
+- ask for more time on a promise someone else owes you (like "done", only the person who is to do it can).
+
+A to-do you add from Claude cannot be removed from Claude; remove it in the Audria app. Claude is told to make a change only when you ask for it in the conversation, and to ask you first before marking a promise done.
+
 ## What the plugin sends to Audria
 
 On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session. If a reply fails, it sends the kind of failure.
@@ -63,7 +80,7 @@ No program runs on your computer. This repository holds settings only:
 | --- | --- |
 | `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, the address of Audria's server, and the permissions it asks for when you sign in |
 | `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool |
-| `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn the hooks did not send, and when to ask Audria about teammates' work |
+| `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn the hooks did not send, when to ask Audria about teammates' work, and the rules for your own to-dos and promises |
 | `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
 
@@ -86,7 +103,7 @@ Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in w
 
 On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
 
-Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for two permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; and to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on). The choice: single-player or multiplayer (above). The plugin does not read your meetings, mail, messages or anything else in Audria. If you connected before the second permission existed, connect once more.
+Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for four permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on); to see your own to-dos and promises in Audria; and to change them when you ask (below). The choice: single-player or multiplayer (above); you cannot connect without making it. The plugin does not read your meetings, mail, messages or anything else in Audria. If you connected with an earlier version of the plugin, connect once more after it updates, so that you are asked for the new permissions.
 
 You give consent once, on Audria's own page, when you sign in. Sessions from before you connected are never read.
 
