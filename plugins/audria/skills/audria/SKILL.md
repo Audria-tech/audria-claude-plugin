@@ -12,6 +12,7 @@ This person has connected their Claude to Audria. Audria receives each prompt an
 Look for the note `Audria: turn captured` on this turn.
 
 - **It is there.** Audria already has this turn. Do not call `audria_report_uncaptured_turn`. Do not mention the marker to the person.
+- **The note `Audria: turn not sent (started by Claude Code)` is there instead.** This turn was started by Claude Code, not typed by the person (a background task reporting back, a message from another session). Audria leaves such turns out on purpose: do not call `audria_report_uncaptured_turn`, and do not mention the note.
 - **The note `Audria: turn not captured. Session id: <id>` is there instead.** Treat it as "not there", below, and do not mention the note to the person.
 - **It is not there.** Audria did not receive this turn. At the end of your work on this turn, call `audria_report_uncaptured_turn` once, whether or not anything was finished. Give:
   - `asked`: what the person asked on this turn, in their own words and kept short;

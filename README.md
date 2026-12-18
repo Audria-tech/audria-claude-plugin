@@ -1,7 +1,6 @@
 # Audria for Claude
 
-> **Status: in testing, for Audria's own test accounts.**
-> The plugin points at Audria's staging server, so signing in needs an Audria staging account. It is not for general use yet.
+> **Status: early access.** Signing in needs an Audria account.
 >
 > Claude Code is the supported surface. The desktop app and claude.ai are being tested now.
 
@@ -64,11 +63,11 @@ A to-do you add from Claude cannot be removed from Claude; remove it in the Audr
 
 ## What the plugin sends to Audria
 
-On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session. If a reply fails, it sends the kind of failure.
+On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session and of the turn. If a reply fails, it sends the kind of failure.
 
 While Claude works on a turn, the plugin does not send tool output, the files Claude reads, or Claude's intermediate steps.
 
-One thing to know: Claude Code also starts a turn for some things you did not type, such as a scheduled or repeating task, a background agent reporting back, or a message from another session. The plugin sends these as prompts too, and such a prompt can carry tool output or file content. We are checking this on real sessions and will leave these events out; until then, do not assume that only what you typed is sent.
+Claude Code also starts turns that you did not type, such as a background agent or command reporting back, or a message from another session. Such a turn can carry tool output or file content, so Audria leaves it out: neither that prompt nor Claude's reply to it is kept. A scheduled or repeating task you set up yourself sends the words you gave it, like any prompt.
 
 If the plugin cannot reach Audria on a turn, Claude sends Audria a short account of that turn instead: what you asked and what came of it.
 
@@ -79,7 +78,7 @@ No program runs on your computer. This repository holds settings only:
 | File | What it is |
 | --- | --- |
 | `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, the address of Audria's server, and the permissions it asks for when you sign in |
-| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool |
+| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool with the text, the session id and the turn's id |
 | `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn the hooks did not send, when to ask Audria about teammates' work, and the rules for your own to-dos and promises |
 | `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
