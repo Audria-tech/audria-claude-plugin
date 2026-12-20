@@ -56,7 +56,7 @@ Where Audria has switched this on, you can ask Claude about your own things in A
 - **Ask:** "what's on my plate?", "what do I owe this week?", "what is owed to me?", "where does the vendor comparison stand?"
 - **Change, only when you ask:**
   - add a to-do, tick or untick one, edit its title or date, or turn a promise of yours into a to-do;
-  - make a promise to someone, or record one someone made to you;
+  - make a promise to someone, or record one someone made to you, or turn a to-do of yours into a promise;
   - answer an ask you were sent (yes, it's mine, not mine, no, another day);
   - mark a promise done;
   - ask for more time on a promise, change what you asked for, or take your ask back;
@@ -84,7 +84,7 @@ On every turn, the plugin sends two things to Audria's server: **your prompt** a
 
 While Claude works on a turn, the plugin does not send tool output, the files Claude reads, or Claude's intermediate steps.
 
-Claude Code also starts turns that you did not type, such as a background agent or command reporting back, or a message from another session. Such a turn can carry tool output or file content, so Audria leaves it out: neither that prompt nor Claude's reply to it is kept. A scheduled or repeating task you set up yourself sends the words you gave it, like any prompt. Information the Claude app adds before your words (such as which document is open) is not sent.
+Claude Code also starts turns that you did not type, such as a background agent or command reporting back, or a message from another session. Such a turn can carry tool output or file content, so Audria leaves it out: neither that prompt nor Claude's reply to it is kept. A scheduled or repeating task you set up yourself sends the words you gave it, like any prompt. When a document is open, the Claude desktop app puts a block before your words saying which document it is and how it is shown; that block is taken off and not sent. If a prompt is only that block, neither it nor Claude's reply is sent. Nothing else in a prompt is taken off.
 
 If the plugin cannot reach Audria on a turn, Claude sends Audria a short account of that turn instead: what you asked and what came of it (not while you have switched Audria off: then nothing is sent).
 
@@ -95,7 +95,7 @@ No program runs on your computer. This repository holds settings only:
 | File | What it is |
 | --- | --- |
 | `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, the address of Audria's server, and the permissions it asks for when you sign in |
-| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool with the text, the session id, the turn's id and the hook's time limit |
+| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool with the text, the session id, the turn's id and the hook's time limit. In each hook, `hook_timeout` (the limit passed to Audria) must equal `timeout` (the limit Claude Code applies), now 5 seconds: change both together |
 | `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn Audria did not receive, not to bring Audria up unless you ask, when to ask Audria about teammates' work, and the rules for your own to-dos and promises |
 | `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |

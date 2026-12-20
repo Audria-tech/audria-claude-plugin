@@ -51,7 +51,7 @@ If the tools are available (they are served only where Audria switched them on),
 To change one, use the tool for what the person asks, and name the item by its `id`, as `audria_ref`:
 
 - Add a to-do, or make a promise of theirs a to-do: `audria_add_todo`. Tick it: `audria_mark_todo_done`; untick it: `audria_mark_todo_not_done`; change its words or its day: `audria_edit_todo`.
-- Promise someone something, or record what someone promised them: `audria_make_promise`, never a to-do in its place.
+- Promise someone something, record what someone promised them, or make a to-do a promise: `audria_make_promise` (for a to-do, its `id` as `from_todo`), never a to-do in its place.
 - Answer an ask they were sent (yes, it's mine, not mine, no, another day): `audria_answer_promise_ask`.
 - Mark a promise done: `audria_mark_promise_done`.
 - Ask for more time on a promise, with the day the person names: `audria_ask_promise_more_time`; change what they asked for: `audria_change_promise_ask`; take their ask back: `audria_withdraw_promise_ask`.
