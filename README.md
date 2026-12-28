@@ -57,7 +57,7 @@ Where Audria has switched this on, you can ask Claude about your own things in A
 
 - **Ask:** "what's on my plate?", "what do I owe this week?", "what is owed to me?", "where does the vendor comparison stand?"
 - **Change, only when you ask:**
-  - add a to-do, tick or untick one, change its words, or turn a promise of yours into a to-do (a to-do's day is not changed after it is added, as in the Audria app);
+  - add a to-do, tick or untick one, change its words, or turn a promise of yours into a to-do (a to-do has no day from Claude: when you name one, Claude adds the to-do with its words and says so; a promise to yourself carries a day);
   - make a promise to someone, or record one someone made to you, or turn a to-do of yours into a promise;
   - answer an ask you were sent (yes, it's mine, not mine, no, another day);
   - mark a promise done;
@@ -65,10 +65,11 @@ Where Audria has switched this on, you can ask Claude about your own things in A
   - hand a promise over to someone else;
   - remind someone about a promise;
   - say a promise you were owed was received, or ask for changes to it;
-  - edit a promise: its words, its day, who does it or who asked, what done means, its reviewer;
-  - hand a to-do or a promise to Audria, or take it back.
+  - edit a promise: its words, its day, who does it or who asked, what done means, its reviewer.
 
 A promise to yourself shows under To-dos in the Audria app. When Claude marks it done, it is ticked there.
+
+Claude does not hand a to-do or a promise to Audria's own assistant, or take one back: that is done in the Audria app. An item you handed to Claude in the Audria app is simply one Claude works on when you ask.
 
 ### Your Manage cards, notes, people, meetings and notifications
 
