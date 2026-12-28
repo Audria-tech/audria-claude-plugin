@@ -1,7 +1,7 @@
 {
   "name": "audria",
   "version": "0.6.0",
-  "description": "Version 0.6.0. Audria for Claude. Sends what you ask Claude, and Claude's final replies, to Audria. If you choose multiplayer, what you do in Claude from then on is shared with your company and you are told in Claude when a colleague is working on the same thing or has already done it. Where Audria has switched it on, Claude can also read and change your own things in Audria when you ask: your to-dos and promises, and your Manage cards, notes, people, meeting agendas and notifications. A change others will see is made only after your yes, and nothing is deleted from Claude.",
+  "description": "Version 0.6.0. Audria for Claude. Sends what you ask Claude, and Claude's final replies, to Audria. If you choose multiplayer, what you do in Claude from then on is shared with your company and you are told in Claude when a colleague is working on the same thing or has already done it. Where Audria has switched it on, Claude can also read and change your own things in Audria when you ask: your to-dos and promises, and your Manage cards, notes, people, meeting agendas and notifications. A change others will see is made only after your yes or, where Audria has switched that on, when you asked for exactly that change in your own message; words go to another person only after your yes; nothing is deleted from Claude.",
   "author": {
     "name": "Audria",
     "url": "https://audria.tech"
