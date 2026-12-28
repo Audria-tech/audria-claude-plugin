@@ -76,25 +76,29 @@ Audria is switching these on step by step. Where they are on:
 
 - **Ask:**
   - "what is Audria asking me?": the questions Audria has for you, which the app shows as Manage cards;
-  - "my notes from the vendor call", "what did I write about Kenny?";
-  - "what does Kenny owe me?", "what is open between me and Priya?": one person's page;
-  - "what did I miss?": what Audria told you lately;
-  - "what is on today?", "what is the agenda for the vendor call?", "what came out of Monday's review?": your meetings as Audria holds them;
-  - "anything on the vendor renewal?": one search across your people, to-dos, promises and conversations.
+  - "my notes in Audria from the vendor call";
+  - "what does Kenny owe me?", "what did I promise Priya?": one person's page;
+  - "what is new in Audria?": what Audria told you lately;
+  - "what is the agenda for the vendor call in Audria?", "what came out of Monday's review?": your meetings as Audria holds them, with what Audria wrote of each;
+  - "what does Audria have on the vendor renewal?": one search across your people, to-dos, promises and conversations.
 - **Change, only when you ask:**
-  - answer a Manage card, take your answer back, or set a card aside because it is wrong, not relevant or already done;
+  - answer a Manage card, take your answer back, or set a card aside because it is wrong, not relevant or already done (setting a card aside does not mark its to-do done);
   - write a note, or change one: its words, the people and topics it is filed under, its meeting;
-  - add a person, or change a person's name, role or email;
+  - add a person, or change a person's name or role;
   - clear notifications, or bring them back;
   - change a meeting's agenda in Audria: add a point, reword it, take it off or put it back, mark it done, reorder the points, set the goal.
 
+**Claude uses Audria for these when you ask about Audria.** It does so when you name Audria, ask for something only Audria has (a promise, a Manage card, your notes in Audria), or are already talking about your things in Audria. For a general question, such as "what is on today?" or "what did I miss?", Claude is told to use the product that holds the answer first, when it is connected: your calendar, your chat, your search. Only when none is connected may it answer from Audria, and then it says that the answer is from Audria.
+
 These are Audria's own. Claude does not read or search your mail, your messages, your documents or your calendar in any other product through this plugin, and it never writes a note or adds a person on its own.
+
+A card that shares something with a teammate, or that is a suggestion of Audria's own, is answered in the Audria app only: Claude tells you it is waiting there and does not answer it.
 
 ### What holds for every change
 
-**A change others will see is made only after your yes.** Before it changes a promise someone else is on, makes a promise that names a person, changes a to-do someone else also holds, answers a Manage card, or reminds anyone, Claude asks you a question that names the to-do or promise and the day, and says who will see the change and when, as Audria tells it. It makes the change only after you say yes in the conversation. A change to something only you hold or only you see (a to-do of your own, a note, a notification, your agenda in Audria) is made when you ask.
+**A change others will see is made only after your yes.** Before it changes a promise someone else is on, makes a promise that names a person, changes a to-do someone else also holds, answers a Manage card, or reminds anyone, Claude asks you a question that names the to-do or promise and the day, and says who will see the change and when, as Audria tells it. It makes the change only after you say yes in the conversation. A change to something only you hold or only you see (a to-do of your own, a note, a notification, your agenda in Audria) is made when you ask. So is taking back your own answer to a Manage card, as Undo in the Audria app: others who hold that to-do or promise see it go back.
 
-**A person you name must be a colleague Audria can confirm.** A promise that names someone, handing one over, or changing who does it, who asked for it or its reviewer works only for a colleague Audria can confirm in your company. Otherwise nothing is changed and Claude tells you why. Where it can help, Claude asks you for their work email or full name; otherwise it says this cannot be done from Claude (or can be done in the Audria app), and it can record it as a promise to yourself instead. When the person has no Audria account, Claude says that it cannot be given to them from Claude and can be made in the Audria app.
+**A person you name must be a colleague Audria can confirm.** A promise that names someone, handing one over, or changing who does it, who asked for it or its reviewer works only for a colleague Audria can confirm in your company. Otherwise nothing is changed and Claude tells you why. Where it can help, Claude asks you for their work email or full name; otherwise it says this cannot be done from Claude (or can be done in the Audria app), and it can record it as a promise to yourself instead. When the person has no Audria account, Claude says that it cannot be given to them from Claude and can be made in the Audria app. The same check holds for a person you name in answer to a Manage card. And when you name someone by part of their name for a change ("rename Sam"), Claude asks you which person you mean before it changes anyone.
 
 Every change is your own, exactly as if you had tapped it in the Audria app: Audria's own rules decide who may make it (as in the app, the one who asked and the one who is to do it can each take the other's steps), so Claude can never do more than the app lets you, and when Audria refuses, Claude tells you why. Claude tells you, as Audria answers, whether a promise you make from Claude is promised (as when you tap Promise in the app, so you can mark it done) or made and still waiting for your yes; one someone made to you waits for their yes. A day you name is saved as that date. Someone who holds the same to-do or promise in Audria sees its new state there, as they would after your tap.
 
