@@ -121,7 +121,7 @@ Claude is told to make a change only when you ask for it in the conversation, ne
 
 ## What the plugin sends to Audria
 
-On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session and of the turn. If a reply fails, it sends the kind of failure.
+On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session. If a reply fails, it sends the kind of failure.
 
 While Claude works on a turn, the plugin does not send tool output, the files Claude reads, or Claude's intermediate steps, apart from what Claude repeats of them in its final reply.
 
@@ -150,12 +150,13 @@ Audria checks every turn before it makes anything of it. A turn it finds persona
 - **Questions, or a wrong note about a teammate:** support@audria.tech.
 - Audria's privacy policy: https://audria.tech/privacy
 
-No program runs on your computer. This repository holds settings only:
+One small script runs inside Claude Code (`register.js`, below): it finds Audria's server, sends the turn and gives Claude Audria's note. It reads no files and starts no programs. The rest of this repository is settings:
 
 | File | What it is |
 | --- | --- |
 | `plugins/audria/.claude-plugin/plugin.json` | The plugin's name and version, the address of Audria's server, and the permissions it asks for when you sign in |
-| `plugins/audria/hooks/hooks.json` | Three hooks: a prompt is sent, Claude finishes a reply, a reply fails. Each calls Audria's `audria_hook_capture_turn` tool with the text, the session id, the turn's id and the hook's time limit. In each hook, `hook_timeout` (the limit passed to Audria) must equal `timeout` (the limit Claude Code applies), now 5 seconds: change both together |
+| `plugins/audria/hooks/hooks.json` | Names the script below |
+| `plugins/audria/hooks/register.js` | On a prompt, a finished reply and a failed reply: looks up the name this plugin's own server is connected under (never another Audria address while its own is there) and calls its `audria_hook_capture_turn` tool with the text, the session id and the time limit (5 seconds). When Audria cannot be reached it says so in the conversation, once until that changes |
 | `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn Audria did not receive (and to stop after such a report fails), not to bring Audria up unless you ask, when to ask Audria about teammates' work, and the rules for your own things in Audria: your to-dos and promises, and your Manage cards, notes, people, meetings and notifications; when a change is made on your own words and when you are asked first; and that words go to another person only after your yes |
 | `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
@@ -166,11 +167,11 @@ No program runs on your computer. This repository holds settings only:
 | --- | --- | --- | --- |
 | Claude Code: terminal, IDE, the desktop app's Code tab | Yes, every turn | Yes | Yes |
 | Cowork | Being tested | Being tested | Yes |
-| Chat on claude.ai, in the desktop app and on a phone | Not by the plugin's hooks, which do not run there; Claude may send Audria a short account of a turn instead (above) | No | Yes, being tested |
+| Chat on claude.ai, in the desktop app and on a phone | Being tested; when a turn is not sent, Claude may send Audria a short account of it instead (above) | Being tested | Yes, being tested |
 
 ## Install
 
-**Claude Code**
+**Claude Code** (version 2.1.287 or later)
 
 ```bash
 claude plugin marketplace add Audria-tech/audria-claude-plugin
@@ -179,7 +180,7 @@ claude plugin install audria@audria
 
 To see which version you have: `claude plugin list`.
 
-Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in with your Audria account. Signing in is a required step: until you do, nothing is sent and Claude Code shows two hook errors on every turn.
+Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in with your Audria account. Signing in is a required step: until you do, nothing is sent and Claude Code shows a line saying that the conversation is not being saved.
 
 **Claude desktop app and claude.ai** (in testing)
 
@@ -187,7 +188,7 @@ Then run `/mcp` inside Claude Code, choose `plugin:audria:audria`, and sign in w
 2. Enter `Audria-tech/audria-claude-plugin`.
 3. Add the Audria plugin, open its Connectors section, connect Audria and sign in with your Audria account.
 
-On a Claude Team or Enterprise plan, the organisation's owner first has to make the plugin available to members.
+On a Claude Team or Enterprise plan, the organisation's owner first adds the connector once, under Organization settings, Connectors: the address `https://mcp.audria.tech/plugin/mcp`, with the name `Audria MCP` or `Audria`.
 
 Adding the plugin is the one thing you do. It brings its own connection to Audria: you do not add an Audria connector separately. When you sign in you are asked for four permissions and one choice. The permissions: to send what you ask Claude, and Claude's final replies, to Audria; to see work done in Claude (your own earlier work and, in multiplayer, what your colleagues are working on); to see your own to-dos and promises in Audria; and to add and change them as in the Audria app (Claude asks you before a change others will see, and Audria makes only that change; nothing is deleted from Claude). Where Audria has switched on asking less (above), a change you asked for in your own message is made without that second question. This version asks for no permission to send, so nothing can be sent from Claude yet. Where Audria has switched on your Manage cards, notes, people, meetings and notifications, these same two permissions cover them, and the sign-in page says so in other words: that Claude can see where each item came from and its history and what was said in your conversations (the search can show a few lines), and that it makes changes when you ask for them, checks with you first when it is unsure, and always before anything is sent to someone. The choice: single-player or multiplayer (above); you cannot connect without making it. The plugin does not read your mail or your messages, and nothing in any other product. If you connected with an earlier version of the plugin, connect once more after it updates, so that you are asked for the new permissions. If Claude says Audria needs you to allow something again, run `/mcp`, choose `plugin:audria:audria` and pick Re-authenticate.
 
@@ -195,6 +196,6 @@ You give consent once, on Audria's own page, when you sign in. Sessions from bef
 
 ## Turn it off, or on again
 
-To stop using Audria, remove the plugin: `claude plugin uninstall audria@audria`, or remove it under `/plugin`. Disconnecting or disabling Audria in `/mcp` is not enough: the plugin's hooks still run, and Claude Code shows two "hook failed" lines on every turn. Nothing is sent while Audria is off, and those turns are not kept or sent later.
+To stop using Audria, remove the plugin: `claude plugin uninstall audria@audria`, or remove it under `/plugin`. Disconnecting or disabling Audria in `/mcp` is not enough: the plugin's script still runs, and Claude Code shows a line saying that the conversation is not being saved. Nothing is sent while Audria is off, and those turns are not kept or sent later.
 
 If you disabled Audria in `/mcp` and enable it again, start a new Claude Code session afterwards (quit Claude Code and run `claude` again). In a session that stayed open while Audria was disabled, your turns may not reach Audria; Claude stops reporting missed turns and tells you why if you ask. If Claude asks you to sign in again, use Re-authenticate in `/mcp` rather than disabling and enabling Audria.
