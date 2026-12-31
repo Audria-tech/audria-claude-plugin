@@ -2,7 +2,7 @@
 
 > **Status: early access.** Signing in needs an Audria account.
 >
-> Claude Code is the supported surface. The desktop app and claude.ai are being tested now.
+> Made for Claude Code (terminal, IDE and the desktop app's Code tab). Cowork, the desktop app's chat and claude.ai are being tested now; see "Where it works" below.
 
 This repository is the Audria plugin for Claude. It connects your Claude to Audria, so that the work you do in Claude is kept there for you. When you sign in you choose single-player (it stays yours alone) or multiplayer (it also becomes part of your company's context).
 
@@ -25,7 +25,7 @@ Multiplayer cannot be undone.
 | You are told about teammates' work, and can ask about it | No | Yes |
 
 - **Single-player shares nothing.** Your work in Claude is yours alone, and you hear nothing about anyone else's.
-- **You can go from single-player to multiplayer, never back.** To switch, disconnect Audria in Claude, connect it again and choose multiplayer on the sign-in page. What you do in Claude from then on is shared, also in a session already open; nothing from before the switch is ever shared.
+- **You can go from single-player to multiplayer, never back.** To switch, disconnect Audria in Claude, connect it again and choose multiplayer on the sign-in page. What you do in Claude from then on is shared, also in a session already open. No work from before the switch is shared. One thing can carry over: the name of a subject or document from before, once later shared work of yours is about it too.
 - **Nothing in Claude can switch it for you.** Only your own click on the sign-in page does. Ask "which mode am I in?" and Claude reads it from Audria.
 
 Everything below about teammates applies in multiplayer only.
@@ -40,10 +40,10 @@ They are never shown:
 
 - what you wrote to Claude or what Claude replied, not even a sentence of it;
 - small one-off asks ("make this sentence shorter");
-- anything Audria held back as personal or confidential, or that you told Claude only certain people may know;
+- anything Audria held back as personal or confidential (how that check works, and what it can miss, is under "What Audria holds back" below);
 - anything at all, if they are not in your company. A teammate is someone who signed in to Audria with an address at the same company as you. With a public mail address you are matched with nobody.
 
-**Where your work goes.** What you ask Claude and Claude's final replies go to Audria, and nowhere else. In multiplayer, the pieces of work Audria made from them (a title, where it stands, what came of it, and a few short quotes that show where each came from) are also kept in your company's records in Audria, beside what Audria already holds from meetings and messages. No screen and no agent of Audria shows them to anyone today. Small one-off asks, and anything held back as personal or confidential, are never put there, and when a piece of work is withdrawn or turns out to be confidential, its words are removed from there too. In single-player nothing is put there.
+**Where your work goes.** What you ask Claude and Claude's final replies go to Audria. Audria sends them on to the AI model providers it uses to check and read them, and only to providers that keep none of it and do not train on it (zero data retention). In multiplayer, the pieces of work Audria made from them (a title, where it stands, what came of it, and a few short quotes that show where each came from) are also kept in your company's records in Audria, beside what Audria already holds from meetings and messages. No screen and no agent of Audria shows them to anyone today. Small one-off asks, and anything held back as personal or confidential, are not put there, and when a piece of work is withdrawn, its words are removed from there too. In single-player nothing is put there.
 
 ### Asking Audria yourself
 
@@ -79,7 +79,7 @@ Audria is switching these on step by step. Where they are on:
 - **Ask:**
   - "what is Audria asking me?": the questions Audria has for you, which the app shows as Manage cards;
   - "my notes in Audria from the vendor call";
-  - "what does Kenny owe me?", "what did I promise Priya?": one person's page;
+  - "what does Alex owe me?", "what did I promise Priya?": one person's page;
   - "what is new in Audria?": what Audria told you lately;
   - "what is the agenda for the vendor call in Audria?", "what came out of Monday's review?": your meetings as Audria holds them, with what Audria wrote of each;
   - "what does Audria have on the vendor renewal?": one search across your people, to-dos, promises and conversations.
@@ -102,7 +102,7 @@ A card that shares something with a teammate, or that is a suggestion of Audria'
 **A change others will see is made only after your yes, or, where Audria has switched on asking less, when you asked for exactly that change in your own message.** A change others will see is a change to a promise someone else is on, a promise that names a person, handing a promise over, a change to a to-do someone else also holds, or an answer to a Manage card. A change to something only you hold or only you see (a to-do of your own, a note, a notification, your agenda in Audria) is made when you ask.
 
 - **Asking first.** Claude asks you a question that names the to-do or promise and the day, and says who will see the change and when, as Audria tells it. It makes the change only after you say yes in the conversation.
-- **Asking less**, where Audria has switched it on. When the message you just sent tells Claude to make exactly that change ("mark the vendor runbook promise as done", "tell Kenny yes on the numbers"), Claude passes your own words along with the change. Audria checks that those words are in your latest message, as an instruction: not a question, not a condition ("if", "once"), not a maybe; that nothing around them says you do not want it ("don't", "not yet", "instead of", "hold off"); that they are not inside a quote, a paste or a file name; and, when the change names a person, that your message names them too, by their full name unless their first name can mean only one of your people. Then the change is made without a second question, and Claude tells you what it changed, who will see it and whether it can be put back. Claude is told to ask instead whenever more than one item fits, the item it found does not carry your words, it had to guess a day, the words would be its own wording or come from an earlier message, a question, a quote, a paste, a file, a page or another tool's answer, or one instruction would change several items. No more than three changes are made this way from one message. A polite question ("can you mark it done?") is asked first too: it costs you one word.
+- **Asking less**, where Audria has switched it on. When the message you just sent tells Claude to make exactly that change ("mark the vendor runbook promise as done", "tell Alex yes on the numbers"), Claude passes your own words along with the change. Audria checks that those words are in your latest message, as an instruction: not a question, not a condition ("if", "once"), not a maybe; that nothing around them says you do not want it ("don't", "not yet", "instead of", "hold off"); that they are not inside a quote, a paste or a file name; and, when the change names a person, that your message names them too, by their full name unless their first name can mean only one of your people. Then the change is made without a second question, and Claude tells you what it changed, who will see it and whether it can be put back. Claude is told to ask instead whenever more than one item fits, the item it found does not carry your words, it had to guess a day, the words would be its own wording or come from an earlier message, a question, a quote, a paste, a file, a page or another tool's answer, or one instruction would change several items. No more than three changes are made this way from one message. A polite question ("can you mark it done?") is asked first too: it costs you one word.
 - **Always asked, with or without asking less:** anything that sends words to another person (a reminder, a message, a share); handing a promise over; changing who does a promise, who asked for it or who reviews it; declining an ask or saying it is not yours; removing a check of what done means; answering a Manage card with a person; and taking back your answer to a Manage card.
 
 **What asking less does and does not protect against.** It catches a change that was set off by text you did not type (a file, a web page, another tool's answer, Claude's own idea), when Claude copies your words faithfully. It is not a guard against a Claude that deliberately misuses the tools, and asking every time was not one either. To make this check, Audria's server keeps your latest prompt in its memory for up to 30 minutes, as you typed it (not masked) without what you pasted or attached, and never stores it. What stays open: your words are checked against your latest message, not against the item or the day, so choosing the right item and working out a day are still Claude's judgement; a name in your message is taken as the person meant, also when you named them for another reason; text you paste with no quote marks, where Claude does not mark it as pasted, counts as your prompt; a scheduled or repeating prompt you set up counts as typed each time it runs, so a change it asks for can be made with nobody there to be asked; two terminals of yours share one latest message; a hook written into a project's own settings could pass words to Audria as if you had typed them, so open only folders you trust; and a change made this way has not had your second look, which matters most for marking done a promise someone else is on, since that cannot be undone from Claude. If you would rather be asked every time, tell Claude so; Audria can also switch asking less off.
@@ -123,13 +123,32 @@ Claude is told to make a change only when you ask for it in the conversation, ne
 
 On every turn, the plugin sends two things to Audria's server: **your prompt** and **Claude's final reply**. Text you paste into a prompt is part of the prompt. With them it sends the id of the Claude session and of the turn. If a reply fails, it sends the kind of failure.
 
-While Claude works on a turn, the plugin does not send tool output, the files Claude reads, or Claude's intermediate steps.
+While Claude works on a turn, the plugin does not send tool output, the files Claude reads, or Claude's intermediate steps, apart from what Claude repeats of them in its final reply.
 
 Claude Code also starts turns that you did not type, such as a background agent or command reporting back, or a message from another session. Audria's server drops such a turn as it arrives: neither that prompt nor Claude's reply to it is stored (in rare cases, such as Audria's server restarting during that very turn, the reply can still be kept). A scheduled or repeating task you set up yourself sends the words you gave it, like any prompt. When a document is open, the Claude desktop app puts a block before your words saying which document it is and how it is shown; that block is taken off and not sent. If a prompt is only that block, neither it nor Claude's reply is sent. Nothing else in a prompt is taken off.
 
 If the plugin cannot reach Audria on a turn, Claude sends Audria a short account of that turn instead: what you asked and what came of it (not while you have switched Audria off: then nothing is sent). If that account cannot reach Audria either, or the connection is no longer signed in, Claude stops trying for the rest of the session, until a turn reaches Audria again.
 
-Before anything is stored, Audria masks passwords, keys, tokens, card and bank numbers and government ID numbers. Personal and confidential conversations are held back and never shown to anyone. Audria's privacy policy applies: https://audria.tech
+Before anything is stored, Audria masks the passwords, keys, tokens, card and bank numbers and government ID numbers it recognises.
+
+### What Audria holds back
+
+Audria checks every turn before it makes anything of it. A turn it finds personal, or that you say is confidential, is held back: its words are deleted, no work is made from it, and nobody is shown it.
+
+- **The check is automatic and can miss one,** a turn about health or family included. Do not rely on it for something that must never be kept.
+- **Say that something is confidential in the same message as the work.** Saying it later does not take back what was already kept or shared from earlier messages. If that happened, write to support@audria.tech.
+
+### Your data
+
+| What | How long it is kept |
+| --- | --- |
+| The words of your prompts and Claude's replies | Deleted once the session has been quiet for a few hours and its work is written up; at most 14 days |
+| The pieces of work Audria made from them: a title, where it stands, what came of it, a few short quotes | Until you ask for them to be deleted. There is no end date yet |
+
+- **To have your Claude data deleted,** write to support@audria.tech from the address you use for Audria. Deleting your Audria account does not by itself delete the work made from your Claude sessions: ask for that too.
+- **To stop sending,** remove the plugin (see "Turn it off, or on again"). Audria does not tell you when turns stop arriving.
+- **Questions, or a wrong note about a teammate:** support@audria.tech.
+- Audria's privacy policy: https://audria.tech/privacy
 
 No program runs on your computer. This repository holds settings only:
 
@@ -140,6 +159,14 @@ No program runs on your computer. This repository holds settings only:
 | `plugins/audria/skills/audria/SKILL.md` | Tells Claude what Audria's capture marker means, to report a turn Audria did not receive (and to stop after such a report fails), not to bring Audria up unless you ask, when to ask Audria about teammates' work, and the rules for your own things in Audria: your to-dos and promises, and your Manage cards, notes, people, meetings and notifications; when a change is made on your own words and when you are asked first; and that words go to another person only after your yes |
 | `plugins/audria/commands/check.md` | The command `/audria:check`: ask whether anyone is working on something |
 | `.claude-plugin/marketplace.json` | Lists the plugin so Claude can install it from this repository |
+
+## Where it works
+
+| Where | Your turns are sent | Notes about teammates | You can ask, and change your things in Audria |
+| --- | --- | --- | --- |
+| Claude Code: terminal, IDE, the desktop app's Code tab | Yes, every turn | Yes | Yes |
+| Cowork | Being tested | Being tested | Yes |
+| Chat on claude.ai, in the desktop app and on a phone | Not by the plugin's hooks, which do not run there; Claude may send Audria a short account of a turn instead (above) | No | Yes, being tested |
 
 ## Install
 
